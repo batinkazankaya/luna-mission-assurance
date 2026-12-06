@@ -142,7 +142,7 @@ public static partial class CodeQualityScanner
             codeLines++;
         }
 
-        int branches = DecisionTokenRegex().Matches(content).Count;
+        int branches = DecisionTokenRegex().Count(content);
         int complexity = 1 + branches;
 
         // Practical Maintainability Index scaled 0..100 based on LOC and branch density
@@ -169,16 +169,16 @@ public static partial class CodeQualityScanner
 
         string combinedProd = string.Join('\n', prodCFiles.Select(File.ReadAllText));
 
-        int heapAllocCount = ForbiddenHeapRegex().Matches(combinedProd).Count;
-        int unsafeStringCount = ForbiddenUnsafeStringRegex().Matches(combinedProd).Count;
-        int gotoCount = ForbiddenGotoRegex().Matches(combinedProd).Count;
-        int fixedWidthHits = FixedWidthTypeRegex().Matches(combinedProd).Count;
+        int heapAllocCount = ForbiddenHeapRegex().Count(combinedProd);
+        int unsafeStringCount = ForbiddenUnsafeStringRegex().Count(combinedProd);
+        int gotoCount = ForbiddenGotoRegex().Count(combinedProd);
+        int fixedWidthHits = FixedWidthTypeRegex().Count(combinedProd);
         int unguardedHeaders = headerFiles.Count(h =>
         {
             string text = File.ReadAllText(h);
             return !text.Contains("#ifndef", StringComparison.Ordinal) || !text.Contains("#define", StringComparison.Ordinal);
         });
-        int boundedSnprintfHits = BoundedSnprintfRegex().Matches(combinedProd).Count;
+        int boundedSnprintfHits = BoundedSnprintfRegex().Count(combinedProd);
 
         return new List<MisraRuleCheck>
         {
