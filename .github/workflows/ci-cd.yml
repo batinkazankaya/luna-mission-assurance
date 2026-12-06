@@ -62,6 +62,7 @@ jobs:
         shell: pwsh
         run: |
           dotnet tool install -g dotnet-reportgenerator-globaltool
+          $env:PATH = "$env:USERPROFILE\.dotnet\tools;$env:PATH"
           reportgenerator -reports:"TestResults/**/coverage.cobertura.xml" -targetdir:"coverage-report" -reporttypes:"HtmlInline_AzurePipelines;MarkdownSummaryGithub"
 
       - name: Upload Test & Coverage Artifacts
@@ -122,14 +123,14 @@ jobs:
 
       - name: Audit NuGet Dependencies for Known CVEs
         run: |
-          dotnet restore src/Luna.Core/Luna.Core.csproj
-          dotnet list src/Luna.Core/Luna.Core.csproj package --vulnerable --include-transitive
+          dotnet restore LunaMissionAssurance.sln
+          dotnet list LunaMissionAssurance.sln package --vulnerable --include-transitive
 
       - name: Generate CycloneDX Software Bill of Materials (SBOM)
         run: |
           dotnet tool install --global CycloneDX
-          export PATH="$PATH:$HOME/.dotnet/tools"
-          dotnet CycloneDX src/Luna.Core/Luna.Core.csproj -j -o sbom -fn luna-core-sbom.json
+          export PATH="$HOME/.dotnet/tools:$PATH"
+          dotnet-CycloneDX src/Luna.App/Luna.App.csproj --output-format Json -o sbom -fn luna-sbom.json
 
       - name: Upload CycloneDX SBOM Artifact
         uses: actions/upload-artifact@v4
@@ -141,34 +142,52 @@ jobs:
     name: "SonarCloud ISO/IEC 25010 Quality Gate"
     runs-on: windows-latest
     needs: [ dotnet-quality-and-tests ]
-    if: ${{ secrets.SONAR_TOKEN != '' }}
     steps:
+      - name: Check SonarCloud Token Configuration
+        id: check_sonar
+        shell: pwsh
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:SONAR_TOKEN)) {
+            Write-Host "SONAR_TOKEN secret is not configured yet. Skipping SonarCloud upload until configured."
+            "enabled=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          } else {
+            "enabled=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          }
+
       - name: Checkout full history for SonarCloud
+        if: steps.check_sonar.outputs.enabled == 'true'
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Setup Java 17 & .NET 8
+      - name: Setup Java 17
+        if: steps.check_sonar.outputs.enabled == 'true'
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
       - name: Setup .NET 8
+        if: steps.check_sonar.outputs.enabled == 'true'
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
 
       - name: Install dotnet-sonarscanner
+        if: steps.check_sonar.outputs.enabled == 'true'
         run: dotnet tool install --global dotnet-sonarscanner
 
       - name: Run SonarCloud Analysis
+        if: steps.check_sonar.outputs.enabled == 'true'
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_ORG: ${{ vars.SONAR_ORGANIZATION }}
           SONAR_KEY: ${{ vars.SONAR_PROJECT_KEY }}
         shell: pwsh
         run: |
+          $env:PATH = "$env:USERPROFILE\.dotnet\tools;$env:PATH"
           $org = if ($env:SONAR_ORG) { $env:SONAR_ORG } else { "luna-mission-assurance" }
           $key = if ($env:SONAR_KEY) { $env:SONAR_KEY } else { "luna-mission-assurance" }
           dotnet sonarscanner begin /o:$org /k:$key /d:sonar.token="$env:SONAR_TOKEN" /d:sonar.host.url="https://sonarcloud.io" /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml"

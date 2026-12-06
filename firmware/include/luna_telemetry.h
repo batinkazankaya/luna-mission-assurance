@@ -37,7 +37,7 @@ typedef struct {
     uint32_t packet_number;
     LunaSatelliteState state;
     char error_code[5];
-    char mission_clock[9];
+    char mission_clock[16];
     LunaBmp280Data bmp280;
     double vertical_speed_ms;
     double battery_voltage_v;

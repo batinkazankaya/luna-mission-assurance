@@ -141,7 +141,7 @@ void luna_sil_build_frame(
     out_frame->bno055.roll_deg = roll;
     out_frame->bno055.yaw_deg = (out_frame->state == LUNA_STATE_IDLE) ? 0.0 : yaw;
 
-    const uint32_t hrs = second / 3600U;
+    const uint32_t hrs = (second / 3600U) % 100U;
     const uint32_t mins = (second % 3600U) / 60U;
     const uint32_t secs = second % 60U;
     (void)snprintf(

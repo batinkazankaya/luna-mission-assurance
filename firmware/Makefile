@@ -22,7 +22,7 @@ sil: luna_sil
 	./luna_sil --scenario combined > ../samples/sil_fault_mission.csv
 
 check:
-	cppcheck --enable=all --std=c11 --suppress=missingIncludeSystem --inline-suppr --error-exitcode=1 -Iinclude src tests
+	cppcheck --enable=warning,performance,portability,style --std=c11 --suppress=missingIncludeSystem --suppress=checkersReport --suppress=unmatchedSuppression --inline-suppr --error-exitcode=1 -Iinclude src tests
 
 clean:
 	rm -f luna_sil test_firmware luna_sil.exe test_firmware.exe

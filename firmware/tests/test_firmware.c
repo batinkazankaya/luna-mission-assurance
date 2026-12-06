@@ -1,5 +1,4 @@
 #include <assert.h>
-#include <math.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -40,7 +39,7 @@ static void test_nominal_sil_frame_and_serialization(void)
     assert(last_comma != NULL);
     const size_t payload_len = (size_t)(last_comma - packet);
     const uint16_t expected_crc = luna_crc16_ccitt((const uint8_t *)packet, payload_len);
-    char expected_hex[5];
+    char expected_hex[9];
     (void)snprintf(expected_hex, sizeof(expected_hex), "%04X", (unsigned int)expected_crc);
     assert(strcmp(last_comma + 1, expected_hex) == 0);
 }
@@ -64,8 +63,10 @@ static void test_buffer_bounds_safety(void)
     luna_sil_build_frame(1U, 60U, 650.0, LUNA_SIL_NORMAL, &frame);
 
     char tiny[16];
-    assert(luna_format_packet(&frame, true, false, tiny, sizeof(tiny)) == -1);
-    assert(luna_format_packet(NULL, true, false, tiny, sizeof(tiny)) == -1);
+    const int tiny_rc = luna_format_packet(&frame, true, false, tiny, sizeof(tiny));
+    assert(tiny_rc == -1);
+    const int null_rc = luna_format_packet(NULL, true, false, tiny, sizeof(tiny));
+    assert(null_rc == -1);
 }
 
 int main(void)
