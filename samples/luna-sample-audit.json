@@ -1,0 +1,344 @@
+{
+  "SchemaVersion": "2.0.0",
+  "Platform": "Luna Space Mission Assurance Platform",
+  "Standards": [
+    "ECSS-E-ST-40C Rev.1",
+    "ECSS-Q-ST-80C Rev.2",
+    "ISO/IEC/IEEE 29148:2018",
+    "ISO/IEC/IEEE 29119",
+    "ISO/IEC 25010"
+  ],
+  "GeneratedAtUtc": "2026-12-06T13:59:10.8570693+00:00",
+  "QualityMetrics": {
+    "ReliabilityScore": 58.8,
+    "IntegrityScore": 78,
+    "TimelinessScore": 100,
+    "SensorPlausibilityScore": 52,
+    "VerificationCoveragePercent": 100,
+    "OverallAssuranceScore": 24,
+    "Grade": "F (U\u00E7u\u015Fa Uygun De\u011Fil)"
+  },
+  "ValidationSummary": {
+    "ScenarioName": "STM32 SIL \u00C7oklu Ar\u0131za (75s / 850m)",
+    "TotalPackets": 75,
+    "ValidPackets": 75,
+    "AnomalousPackets": 6,
+    "TotalIssues": 6,
+    "MissingPacketCount": 1,
+    "CrcErrorCount": 1,
+    "SensorAnomalyCount": 3,
+    "LatencyViolationCount": 0,
+    "OrderingViolationCount": 0,
+    "MaxAltitudeM": 849.81,
+    "MaxAbsVelocityMs": 35.57,
+    "MinBatteryVoltageV": 5.4
+  },
+  "SoftwareProblemReports": [
+    {
+      "SprId": "SPR-001",
+      "DetectedAtUtc": "2026-12-06T13:59:10.8314209+00:00",
+      "PacketNumber": 20,
+      "RuleId": "VAL-01",
+      "RequirementId": "REQ-VAL-001",
+      "Severity": "Major",
+      "Description": "Paket #20 (19 sn): Paket kayb\u0131 #19",
+      "CorrectiveAction": "LoRa anten kazanc\u0131n\u0131, RSSI/SNR de\u011Ferlerini ve paket tekrar iletim aral\u0131\u011F\u0131n\u0131 kontrol edin.",
+      "Status": "Open"
+    },
+    {
+      "SprId": "SPR-002",
+      "DetectedAtUtc": "2026-12-06T13:59:10.8320191+00:00",
+      "PacketNumber": 21,
+      "RuleId": "VAL-06",
+      "RequirementId": "REQ-VAL-006",
+      "Severity": "Major",
+      "Description": "Paket #21 (20 sn): S\u0131cakl\u0131k s\u0131n\u0131r d\u0131\u015F\u0131 (200.0 \u00B0C)",
+      "CorrectiveAction": "BMP280 I2C ba\u011Flant\u0131s\u0131n\u0131 ve s\u0131cakl\u0131k kalibrasyon katsay\u0131lar\u0131n\u0131 do\u011Frulay\u0131n.",
+      "Status": "Open"
+    },
+    {
+      "SprId": "SPR-003",
+      "DetectedAtUtc": "2026-12-06T13:59:10.8320244+00:00",
+      "PacketNumber": 23,
+      "RuleId": "VAL-05",
+      "RequirementId": "REQ-VAL-005",
+      "Severity": "Critical",
+      "Description": "Paket #23 (22 sn): CRC-16 b\u00FCt\u00FCnl\u00FCk hatas\u0131",
+      "CorrectiveAction": "RF parazit kayna\u011F\u0131n\u0131 inceleyin; bozuk \u00E7er\u00E7eveyi 3B ikiz ve kay\u0131ttan izole edin.",
+      "Status": "Open"
+    },
+    {
+      "SprId": "SPR-004",
+      "DetectedAtUtc": "2026-12-06T13:59:10.8320399+00:00",
+      "PacketNumber": 25,
+      "RuleId": "VAL-08",
+      "RequirementId": "REQ-VAL-008",
+      "Severity": "Major",
+      "Description": "Paket #25 (24 sn): Baro-GPS irtifa sapmas\u0131 (95.0 m)",
+      "CorrectiveAction": "GPS uydu kilidini (HDOP) ve barometrik QNH s\u0131f\u0131rlama referans\u0131n\u0131 kontrol edin.",
+      "Status": "Open"
+    },
+    {
+      "SprId": "SPR-005",
+      "DetectedAtUtc": "2026-12-06T13:59:10.8320421+00:00",
+      "PacketNumber": 27,
+      "RuleId": "VAL-10",
+      "RequirementId": "REQ-VAL-010",
+      "Severity": "Critical",
+      "Description": "Paket #27 (26 sn): Kritik pil gerilimi (5.40 V)",
+      "CorrectiveAction": "2S LiPo pil h\u00FCcre gerilimlerini \u00F6l\u00E7\u00FCn; g\u00F6rev \u00F6ncesi tam \u015Farjl\u0131 bataryaya ge\u00E7in.",
+      "Status": "Open"
+    },
+    {
+      "SprId": "SPR-006",
+      "DetectedAtUtc": "2026-12-06T13:59:10.832047+00:00",
+      "PacketNumber": 29,
+      "RuleId": "VAL-11",
+      "RequirementId": "REQ-VAL-011",
+      "Severity": "Major",
+      "Description": "Paket #29 (28 sn): STM32 hata bayra\u011F\u0131 (1010)",
+      "CorrectiveAction": "STM32 g\u00F6m\u00FCl\u00FC hata kodu bitlerini ICD-TEL-01 tablosuna g\u00F6re inceleyin.",
+      "Status": "Open"
+    }
+  ],
+  "RequirementsTraceabilityMatrix": [
+    {
+      "RequirementId": "REQ-TEL-001",
+      "RequirementTitle": "Nominal 17-alan telemetri izleme ve do\u011Frulama",
+      "StandardReference": "ECSS-E-ST-40C / ISO 29148",
+      "TestCaseId": "TC-001",
+      "VerificationMethod": "Test (T)",
+      "ExpectedResult": "0 anomali (Normal)",
+      "ObservedResult": "0 anomali (Normal)",
+      "Passed": true
+    },
+    {
+      "RequirementId": "REQ-VAL-001",
+      "RequirementTitle": "Kay\u0131p telemetri paketi tespiti",
+      "StandardReference": "ECSS-E-ST-40C / ISO 29119",
+      "TestCaseId": "TC-002",
+      "VerificationMethod": "Test (T)",
+      "ExpectedResult": "VAL-01 (1 kay\u0131p paket)",
+      "ObservedResult": "VAL-01 (1 kay\u0131p paket)",
+      "Passed": true
+    },
+    {
+      "RequirementId": "REQ-VAL-002",
+      "RequirementTitle": "S\u0131ra d\u0131\u015F\u0131 / tekrarl\u0131 paket tespiti",
+      "StandardReference": "ECSS-E-ST-40C / ISO 29119",
+      "TestCaseId": "TC-003",
+      "VerificationMethod": "Test (T)",
+      "ExpectedResult": "VAL-02 (S\u0131ra hatas\u0131)",
+      "ObservedResult": "VAL-02 (S\u0131ra hatas\u0131)",
+      "Passed": true
+    },
+    {
+      "RequirementId": "REQ-VAL-003",
+      "RequirementTitle": "\u0130leti\u015Fim gecikmesi (\u003E500 ms) tespiti",
+      "StandardReference": "ECSS-E-ST-40C / ISO 29148",
+      "TestCaseId": "TC-004",
+      "VerificationMethod": "Test (T)",
+      "ExpectedResult": "VAL-03 (Gecikme \u003E500 ms)",
+      "ObservedResult": "VAL-03 (Gecikme \u003E500 ms)",
+      "Passed": true
+    },
+    {
+      "RequirementId": "REQ-VAL-004",
+      "RequirementTitle": "Bozuk / hatal\u0131 \u00E7er\u00E7eve tespiti",
+      "StandardReference": "ECSS-Q-ST-80C / ISO 29119",
+      "TestCaseId": "TC-005",
+      "VerificationMethod": "Test (T)",
+      "ExpectedResult": "VAL-04 (Bozuk paket)",
+      "ObservedResult": "VAL-04 (Bozuk paket)",
+      "Passed": true
+    },
+    {
+      "RequirementId": "REQ-VAL-005",
+      "RequirementTitle": "CRC-16/CCITT-FALSE veri b\u00FCt\u00FCnl\u00FC\u011F\u00FC do\u011Frulamas\u0131",
+      "StandardReference": "ECSS-Q-ST-80C / ICD-TEL-01",
+      "TestCaseId": "TC-006",
+      "VerificationMethod": "Test (T)",
+      "ExpectedResult": "0x29B1 \u002B VAL-05 (CRC hatas\u0131)",
+      "ObservedResult": "0x29B1 \u002B VAL-05 (CRC hatas\u0131)",
+      "Passed": true
+    },
+    {
+      "RequirementId": "REQ-VAL-006",
+      "RequirementTitle": "BMP280 s\u0131cakl\u0131k sens\u00F6r s\u0131n\u0131r kontrol\u00FC (-40..\u002B85 \u00B0C)",
+      "StandardReference": "ECSS-Q-ST-80C / ISO 29148",
+      "TestCaseId": "TC-007",
+      "VerificationMethod": "Test (T)",
+      "ExpectedResult": "VAL-06 (S\u0131cakl\u0131k s\u0131n\u0131r d\u0131\u015F\u0131)",
+      "ObservedResult": "VAL-06 (S\u0131cakl\u0131k s\u0131n\u0131r d\u0131\u015F\u0131)",
+      "Passed": true
+    },
+    {
+      "RequirementId": "REQ-VAL-007",
+      "RequirementTitle": "BMP280 bas\u0131n\u00E7 s\u0131n\u0131r kontrol\u00FC (30-110 kPa)",
+      "StandardReference": "ECSS-Q-ST-80C / ISO 29148",
+      "TestCaseId": "TC-008",
+      "VerificationMethod": "Test (T)",
+      "ExpectedResult": "VAL-07 (Bas\u0131n\u00E7 s\u0131n\u0131r d\u0131\u015F\u0131)",
+      "ObservedResult": "VAL-07 (Bas\u0131n\u00E7 s\u0131n\u0131r d\u0131\u015F\u0131)",
+      "Passed": true
+    },
+    {
+      "RequirementId": "REQ-VAL-008",
+      "RequirementTitle": "Barometrik ve GPS irtifa \u00E7apraz do\u011Frulamas\u0131 (\u003E35 m)",
+      "StandardReference": "ECSS-E-ST-40C / Sensor Fusion",
+      "TestCaseId": "TC-009",
+      "VerificationMethod": "Test (T)",
+      "ExpectedResult": "VAL-08 (Baro-GPS sapmas\u0131)",
+      "ObservedResult": "VAL-08 (Baro-GPS sapmas\u0131)",
+      "Passed": true
+    },
+    {
+      "RequirementId": "REQ-VAL-009",
+      "RequirementTitle": "Fiziksel dikey h\u0131z s\u0131\u00E7rama kontrol\u00FC (\u003E120 m/s)",
+      "StandardReference": "ECSS-Q-ST-80C / ISO 29119",
+      "TestCaseId": "TC-010",
+      "VerificationMethod": "Test (T)",
+      "ExpectedResult": "VAL-09 (Dikey h\u0131z s\u0131\u00E7ramas\u0131)",
+      "ObservedResult": "VAL-09 (Dikey h\u0131z s\u0131\u00E7ramas\u0131)",
+      "Passed": true
+    },
+    {
+      "RequirementId": "REQ-VAL-010",
+      "RequirementTitle": "G\u00FC\u00E7 alt sistemi kritik pil gerilimi uyar\u0131s\u0131 (\u003C6.0 V)",
+      "StandardReference": "ECSS-Q-ST-80C / Safety",
+      "TestCaseId": "TC-011",
+      "VerificationMethod": "Test (T)",
+      "ExpectedResult": "VAL-10 (Kritik pil gerilimi)",
+      "ObservedResult": "VAL-10 (Kritik pil gerilimi)",
+      "Passed": true
+    },
+    {
+      "RequirementId": "REQ-VAL-011",
+      "RequirementTitle": "STM32 g\u00F6m\u00FCl\u00FC hata kodu bayra\u011F\u0131 tespiti",
+      "StandardReference": "ICD-TEL-01 / ECSS-E-ST-40C",
+      "TestCaseId": "TC-012",
+      "VerificationMethod": "Test (T)",
+      "ExpectedResult": "VAL-11 (STM32 hata bayra\u011F\u0131)",
+      "ObservedResult": "VAL-11 (STM32 hata bayra\u011F\u0131)",
+      "Passed": true
+    },
+    {
+      "RequirementId": "REQ-SAF-001",
+      "RequirementTitle": "E\u015Fzamanl\u0131 \u00E7oklu ar\u0131za tespiti ve s\u0131n\u0131fland\u0131rmas\u0131",
+      "StandardReference": "ECSS-Q-ST-80C / ISO 29119",
+      "TestCaseId": "TC-013",
+      "VerificationMethod": "Test (T)",
+      "ExpectedResult": "6 farkl\u0131 kural (VAL-01/03/05/06/08/10)",
+      "ObservedResult": "6/6 kural tespit edildi",
+      "Passed": true
+    },
+    {
+      "RequirementId": "REQ-ICD-001",
+      "RequirementTitle": "STM32 17-alan \u002B CRC-16 protokol ve ACK uyumlulu\u011Fu",
+      "StandardReference": "ICD-TEL-01 / ECSS-E-ST-40C",
+      "TestCaseId": "TC-014",
+      "VerificationMethod": "Test (T)",
+      "ExpectedResult": "\u00C7ift y\u00F6nl\u00FC ayr\u0131\u015Ft\u0131rma \u002B CRC OK \u002B ACK",
+      "ObservedResult": "\u00C7ift y\u00F6nl\u00FC ayr\u0131\u015Ft\u0131rma \u002B CRC OK \u002B ACK",
+      "Passed": true
+    }
+  ],
+  "FmecaRisks": [
+    {
+      "RiskId": "RSK-001",
+      "Subsystem": "LoRa Telemetri",
+      "HazardDescription": "U\u00E7u\u015F s\u0131ras\u0131nda kablosuz paket kayb\u0131 nedeniyle kritik irtifa veya ayr\u0131lma bilgisinin ka\u00E7\u0131r\u0131lmas\u0131",
+      "Criticality": "CategoryC",
+      "Likelihood": 4,
+      "Impact": 4,
+      "MitigationStrategy": "S\u0131ra numaras\u0131 bo\u015Fluk tespiti (VAL-01), paket kayb\u0131 sayac\u0131 ve g\u00F6rev sonu yeniden oynatma kayd\u0131",
+      "LinkedRequirementId": "REQ-VAL-001",
+      "RiskScore": 16,
+      "RiskLevel": "Kritik"
+    },
+    {
+      "RiskId": "RSK-002",
+      "Subsystem": "Seri / LoRa Ba\u011Flant\u0131",
+      "HazardDescription": "RF g\u00FCr\u00FClt\u00FCs\u00FC kaynakl\u0131 bit bozulmas\u0131n\u0131n yanl\u0131\u015F sens\u00F6r verisi olarak i\u015Flenmesi",
+      "Criticality": "CategoryB",
+      "Likelihood": 3,
+      "Impact": 5,
+      "MitigationStrategy": "STM32 ve yer istasyonunda ortak CRC-16/CCITT-FALSE (0x1021) do\u011Frulamas\u0131 (VAL-05)",
+      "LinkedRequirementId": "REQ-VAL-005",
+      "RiskScore": 15,
+      "RiskLevel": "Kritik"
+    },
+    {
+      "RiskId": "RSK-003",
+      "Subsystem": "BMP280 Barometre",
+      "HazardDescription": "S\u0131cakl\u0131k veya bas\u0131n\u00E7 sens\u00F6r\u00FC ar\u0131zas\u0131 ile hatal\u0131 irtifa hesaplanmas\u0131",
+      "Criticality": "CategoryB",
+      "Likelihood": 3,
+      "Impact": 4,
+      "MitigationStrategy": "Sens\u00F6r \u00E7al\u0131\u015Fma aral\u0131\u011F\u0131 denetimi (VAL-06/07) ve GPS irtifas\u0131 ile \u00E7apraz do\u011Frulama (VAL-08)",
+      "LinkedRequirementId": "REQ-VAL-008",
+      "RiskScore": 12,
+      "RiskLevel": "Y\u00FCksek"
+    },
+    {
+      "RiskId": "RSK-004",
+      "Subsystem": "G\u00FC\u00E7 Alt Sistemi",
+      "HazardDescription": "2S LiPo pil geriliminin kritik e\u015Fi\u011Fin (\u003C6.0 V) alt\u0131na d\u00FC\u015Ferek STM32 resetine yol a\u00E7mas\u0131",
+      "Criticality": "CategoryB",
+      "Likelihood": 2,
+      "Impact": 5,
+      "MitigationStrategy": "\u0130ki kademeli gerilim uyar\u0131s\u0131 (6.6 V uyar\u0131 / 6.0 V kritik) ve anl\u0131k alarm (VAL-10)",
+      "LinkedRequirementId": "REQ-VAL-010",
+      "RiskScore": 10,
+      "RiskLevel": "Y\u00FCksek"
+    },
+    {
+      "RiskId": "RSK-005",
+      "Subsystem": "\u0130leti\u015Fim Zamanlama",
+      "HazardDescription": "Y\u00FCksek telemetri gecikmesi (\u003E500 ms) nedeniyle dijital ikizin ger\u00E7ek zamanl\u0131 takibi kaybetmesi",
+      "Criticality": "CategoryC",
+      "Likelihood": 3,
+      "Impact": 3,
+      "MitigationStrategy": "Paket var\u0131\u015F gecikme e\u015Fi\u011Fi denetimi (VAL-03) ve zaman damgal\u0131 yeniden oynatma tamponu",
+      "LinkedRequirementId": "REQ-VAL-003",
+      "RiskScore": 9,
+      "RiskLevel": "Y\u00FCksek"
+    },
+    {
+      "RiskId": "RSK-006",
+      "Subsystem": "Ayr\u0131\u015Ft\u0131r\u0131c\u0131 G\u00FCvenli\u011Fi",
+      "HazardDescription": "Hatal\u0131 bi\u00E7imlendirilmi\u015F veya a\u015F\u0131r\u0131 uzun seri sat\u0131rlar\u0131n yer istasyonunu kilitlemesi",
+      "Criticality": "CategoryC",
+      "Likelihood": 3,
+      "Impact": 4,
+      "MitigationStrategy": "Maksimum sat\u0131r s\u0131n\u0131r\u0131 (2048 bayt), NaN/Infinity filtresi ve g\u00FCvenli TryParse korumas\u0131 (VAL-04)",
+      "LinkedRequirementId": "REQ-VAL-004",
+      "RiskScore": 12,
+      "RiskLevel": "Y\u00FCksek"
+    },
+    {
+      "RiskId": "RSK-007",
+      "Subsystem": "U\u00E7u\u015F Yaz\u0131l\u0131m\u0131 (STM32)",
+      "HazardDescription": "G\u00F6m\u00FCl\u00FC sens\u00F6r ba\u015Flatma veya g\u00F6rev y\u00FCk\u00FC ayr\u0131lma hatas\u0131n\u0131n yer istasyonuna bildirilmemesi",
+      "Criticality": "CategoryB",
+      "Likelihood": 2,
+      "Impact": 4,
+      "MitigationStrategy": "STM32 HataKodu bayra\u011F\u0131n\u0131n her pakette izlenmesi ve otomatik SPR kayd\u0131 \u00FCretimi (VAL-11)",
+      "LinkedRequirementId": "REQ-VAL-011",
+      "RiskScore": 8,
+      "RiskLevel": "Orta"
+    },
+    {
+      "RiskId": "RSK-008",
+      "Subsystem": "Dijital \u0130kiz (Unity)",
+      "HazardDescription": "Unity 3B oynat\u0131c\u0131s\u0131n\u0131n beklenmedik kapanmas\u0131 veya bozuk y\u00F6nelim verisi almas\u0131",
+      "Criticality": "CategoryD",
+      "Likelihood": 2,
+      "Impact": 2,
+      "MitigationStrategy": "Ba\u011F\u0131ms\u0131z alt s\u00FCre\u00E7 izolasyonu, ge\u00E7ersiz paketlerin 3B sahneye iletilmemesi ve 2B yedek profil",
+      "LinkedRequirementId": "REQ-TWN-001",
+      "RiskScore": 4,
+      "RiskLevel": "D\u00FC\u015F\u00FCk"
+    }
+  ]
+}

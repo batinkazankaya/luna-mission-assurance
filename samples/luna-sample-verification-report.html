@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luna | ECSS Görev Güvence ve Doğrulama Raporu</title>
+  <style>
+    :root { --bg:#090a0f; --card:#12151e; --border:#232838; --ink:#f8fafc; --muted:#9ca3af; --accent:#3b82f6; --accent-soft:#60a5fa; --warn:#f59e0b; --err:#f43f5e; --ok:#10b981; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:32px; font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+    .container { max-width:1120px; margin:0 auto; }
+    header { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px 28px; margin-bottom:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+    .eyebrow { color:var(--accent); font-size:12px; letter-spacing:2px; font-weight:700; text-transform:uppercase; }
+    h1 { margin:4px 0 6px; font-size:24px; }
+    h2 { margin:28px 0 12px; font-size:18px; border-left:4px solid var(--accent); padding-left:10px; }
+    .meta { color:var(--muted); font-size:13px; }
+    .score-pill { background:rgba(59,130,246,0.14); border:1px solid var(--accent); color:var(--accent-soft); padding:12px 20px; border-radius:10px; text-align:center; }
+    .score-pill strong { display:block; font-size:28px; line-height:1.1; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:20px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+    .kpi .label { color:var(--muted); font-size:12px; text-transform:uppercase; }
+    .kpi .val { font-size:22px; font-weight:700; margin-top:4px; }
+    .chart-box { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:20px; }
+    table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:10px; overflow:hidden; font-size:13px; margin-bottom:20px; }
+    th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--border); }
+    th { background:#1a1e2b; color:var(--muted); font-weight:600; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+    .pass { background:rgba(34,197,94,0.16); color:#4ade80; }
+    .fail { background:rgba(239,68,68,0.18); color:#f87171; }
+    .warn { background:rgba(245,158,11,0.18); color:#fbbf24; }
+    .footer { margin-top:32px; color:var(--muted); font-size:12px; text-align:center; border-top:1px solid var(--border); padding-top:16px; }
+    @media print { body { background:#fff; color:#111; padding:12px; } header,.kpi,.chart-box,table { background:#fff; color:#111; border-color:#ccc; } th { background:#eef2f7; color:#111; } .meta,.kpi .label,.footer { color:#444; } .score-pill { color:#065f46; border-color:#065f46; } }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <div class="eyebrow">LUNA SPACE MISSION ASSURANCE PLATFORM · ECSS-E-ST-40C / ECSS-Q-ST-80C</div>
+      <h1>Görev Doğrulama ve Yazılım Kalite Güvence Raporu</h1>
+      <div class="meta">Senaryo: <strong>STM32 SIL &#199;oklu Arıza (75s / 850m)</strong> · Tarih: 2026-12-06 16:59:10 · Standartlar: ECSS-E-ST-40C, ECSS-Q-ST-80C, ISO 29148, ISO 29119, ISO 25010</div>
+    </div>
+    <div class="score-pill">
+      <strong>24.0 / 100</strong>
+      <span>F (U&#231;uşa Uygun Değil)</span>
+    </div>
+  </header>
+  <div class="grid">
+    <div class="kpi">
+      <div class="label">Toplam Paket</div>
+      <div class="val">75</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Anomalili Paket</div>
+      <div class="val">6</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Kayıp Paket</div>
+      <div class="val">1</div>
+    </div>
+    <div class="kpi">
+      <div class="label">CRC-16 Hatası</div>
+      <div class="val">1</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Azami İrtifa</div>
+      <div class="val">849.8 m</div>
+    </div>
+    <div class="kpi">
+      <div class="label">En D&#252;ş&#252;k Pil</div>
+      <div class="val">5.40 V</div>
+    </div>
+  </div>
+  <h2>1. ISO/IEC 25010 &amp; ECSS-Q-ST-80C Kalite Skorlaması</h2>
+  <div class="grid">
+    <div class="kpi">
+      <div class="label">G&#252;venilirlik (Reliability)</div>
+      <div class="val">%58.8</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Veri B&#252;t&#252;nl&#252;ğ&#252; (Integrity)</div>
+      <div class="val">%78.0</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Zamanlama (Timeliness)</div>
+      <div class="val">%100.0</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Sens&#246;r Tutarlılığı</div>
+      <div class="val">%52.0</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Doğrulama Kapsamı (RTM)</div>
+      <div class="val">%100.0</div>
+    </div>
+  </div>
+  <h2>2. Telemetri Uçuş Profili (Barometrik İrtifa vs. GPS İrtifa)</h2>
+  <div class="chart-box">
+<svg viewBox="0 0 1040 220" style="width:100%;height:auto;display:block;"><rect x="48" y="16" width="976" height="176" fill="#0d0f16" stroke="#232838"/><polyline fill="none" stroke="#3b82f6" stroke-width="2.5" points="48.0,192.0 61.0,185.3 74.0,178.6 87.0,171.9 100.1,165.3 113.1,158.7 126.1,152.2 139.1,145.8 152.1,139.4 165.1,133.1 178.1,126.9 191.1,120.9 204.2,114.9 217.2,109.1 230.2,103.5 243.2,98.0 256.2,92.6 269.2,87.5 295.3,77.7 308.3,73.1 321.3,68.7 334.3,64.6 347.3,60.6 360.3,56.9 373.3,53.4 386.3,50.2 399.4,47.2 412.4,44.5 425.4,42.0 438.4,39.8 451.4,37.9 464.4,36.2 477.4,34.8 490.5,33.7 503.5,32.9 516.5,32.3 529.5,32.1 542.5,32.1 555.5,32.3 568.5,32.9 581.5,33.7 594.6,34.8 607.6,36.2 620.6,37.9 633.6,39.8 646.6,42.0 659.6,44.5 672.6,47.2 685.7,50.2 698.7,53.4 711.7,56.9 724.7,60.6 737.7,64.6 750.7,68.7 763.7,73.1 776.7,77.7 789.8,82.5 802.8,87.5 815.8,92.6 828.8,98.0 841.8,103.5 854.8,109.1 867.8,114.9 880.9,120.9 893.9,126.9 906.9,133.1 919.9,139.4 932.9,145.8 945.9,152.2 958.9,158.7 971.9,165.3 985.0,171.9 998.0,178.6 1011.0,185.3 1024.0,192.0"/><polyline fill="none" stroke="#818cf8" stroke-width="1.8" stroke-dasharray="5,4" points="48.0,192.0 61.0,185.1 74.0,178.3 87.0,171.6 100.1,165.0 113.1,158.5 126.1,152.2 139.1,145.9 152.1,139.6 165.1,133.4 178.1,127.3 191.1,121.1 204.2,115.0 217.2,109.1 230.2,103.2 243.2,97.6 256.2,92.3 269.2,87.2 295.3,77.7 308.3,73.3 321.3,69.0 334.3,64.9 347.3,60.9 360.3,39.0 373.3,53.5 386.3,50.1 399.4,47.0 412.4,44.2 425.4,41.7 438.4,39.6 451.4,37.8 464.4,36.3 477.4,35.1 490.5,34.1 503.5,33.2 516.5,32.6 529.5,32.2 542.5,32.0 555.5,32.1 568.5,32.6 581.5,33.4 594.6,34.6 607.6,36.1 620.6,37.9 633.6,40.0 646.6,42.3 659.6,44.9 672.6,47.5 685.7,50.4 698.7,53.5 711.7,56.8 724.7,60.4 737.7,64.2 750.7,68.4 763.7,72.9 776.7,77.6 789.8,82.6 802.8,87.7 815.8,92.9 828.8,98.3 841.8,103.7 854.8,109.3 867.8,114.9 880.9,120.7 893.9,126.6 906.9,132.8 919.9,139.1 932.9,145.6 945.9,152.2 958.9,158.9 971.9,165.6 985.0,172.3 998.0,178.9 1011.0,185.5 1024.0,192.0"/><text x="56" y="34" fill="#60a5fa" font-size="12">— Barometrik İrtifa (BMP280)</text><text x="258" y="34" fill="#818cf8" font-size="12">--- GPS İrtifa</text><text x="6" y="28" fill="#9fb4cb" font-size="11">935m</text><text x="18" y="192" fill="#9fb4cb" font-size="11">0m</text><text x="48" y="214" fill="#9fb4cb" font-size="11">0s</text><text x="998" y="214" fill="#9fb4cb" font-size="11">75s</text></svg>
+  </div>
+  <h2>3. Tespit Edilen Anomaliler ve Yazılım Problem Kayıtları (ECSS-Q-ST-80C SPR/NCR)</h2>
+  <table>
+    <thead><tr><th>SPR ID</th><th>Kural</th><th>Gereksinim</th><th>Şiddet</th><th>Açıklama</th><th>Önerilen Düzeltici Faaliyet</th><th>Durum</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>SPR-001</strong></td>
+        <td>VAL-01</td>
+        <td>REQ-VAL-001</td>
+        <td><span class="badge fail">Major</span></td>
+        <td>Paket #20 (19 sn): Paket kaybı #19</td>
+        <td>LoRa anten kazancını, RSSI/SNR değerlerini ve paket tekrar iletim aralığını kontrol edin.</td>
+        <td>A&#231;ık</td>
+      </tr>
+      <tr>
+        <td><strong>SPR-002</strong></td>
+        <td>VAL-06</td>
+        <td>REQ-VAL-006</td>
+        <td><span class="badge fail">Major</span></td>
+        <td>Paket #21 (20 sn): Sıcaklık sınır dışı (200.0 &#176;C)</td>
+        <td>BMP280 I2C bağlantısını ve sıcaklık kalibrasyon katsayılarını doğrulayın.</td>
+        <td>A&#231;ık</td>
+      </tr>
+      <tr>
+        <td><strong>SPR-003</strong></td>
+        <td>VAL-05</td>
+        <td>REQ-VAL-005</td>
+        <td><span class="badge fail">Critical</span></td>
+        <td>Paket #23 (22 sn): CRC-16 b&#252;t&#252;nl&#252;k hatası</td>
+        <td>RF parazit kaynağını inceleyin; bozuk &#231;er&#231;eveyi 3B ikiz ve kayıttan izole edin.</td>
+        <td>A&#231;ık</td>
+      </tr>
+      <tr>
+        <td><strong>SPR-004</strong></td>
+        <td>VAL-08</td>
+        <td>REQ-VAL-008</td>
+        <td><span class="badge fail">Major</span></td>
+        <td>Paket #25 (24 sn): Baro-GPS irtifa sapması (95.0 m)</td>
+        <td>GPS uydu kilidini (HDOP) ve barometrik QNH sıfırlama referansını kontrol edin.</td>
+        <td>A&#231;ık</td>
+      </tr>
+      <tr>
+        <td><strong>SPR-005</strong></td>
+        <td>VAL-10</td>
+        <td>REQ-VAL-010</td>
+        <td><span class="badge fail">Critical</span></td>
+        <td>Paket #27 (26 sn): Kritik pil gerilimi (5.40 V)</td>
+        <td>2S LiPo pil h&#252;cre gerilimlerini &#246;l&#231;&#252;n; g&#246;rev &#246;ncesi tam şarjlı bataryaya ge&#231;in.</td>
+        <td>A&#231;ık</td>
+      </tr>
+      <tr>
+        <td><strong>SPR-006</strong></td>
+        <td>VAL-11</td>
+        <td>REQ-VAL-011</td>
+        <td><span class="badge fail">Major</span></td>
+        <td>Paket #29 (28 sn): STM32 hata bayrağı (1010)</td>
+        <td>STM32 g&#246;m&#252;l&#252; hata kodu bitlerini ICD-TEL-01 tablosuna g&#246;re inceleyin.</td>
+        <td>A&#231;ık</td>
+      </tr>
+    </tbody>
+  </table>
+  <h2>4. Gereksinim–Test İzlenebilirlik Matrisi (ISO/IEC/IEEE 29148 &amp; 29119 RTM)</h2>
+  <table>
+    <thead><tr><th>Gereksinim ID</th><th>Başlık</th><th>Standart</th><th>Test ID</th><th>Yöntem</th><th>Beklenen</th><th>Gözlenen</th><th>Sonuç</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>REQ-TEL-001</strong></td>
+        <td>Nominal 17-alan telemetri izleme ve doğrulama</td>
+        <td>ECSS-E-ST-40C / ISO 29148</td>
+        <td>TC-001</td>
+        <td>Test (T)</td>
+        <td>0 anomali (Normal)</td>
+        <td>0 anomali (Normal)</td>
+        <td><span class="badge pass">GEÇTİ</span></td>
+      </tr>
+      <tr>
+        <td><strong>REQ-VAL-001</strong></td>
+        <td>Kayıp telemetri paketi tespiti</td>
+        <td>ECSS-E-ST-40C / ISO 29119</td>
+        <td>TC-002</td>
+        <td>Test (T)</td>
+        <td>VAL-01 (1 kayıp paket)</td>
+        <td>VAL-01 (1 kayıp paket)</td>
+        <td><span class="badge pass">GEÇTİ</span></td>
+      </tr>
+      <tr>
+        <td><strong>REQ-VAL-002</strong></td>
+        <td>Sıra dışı / tekrarlı paket tespiti</td>
+        <td>ECSS-E-ST-40C / ISO 29119</td>
+        <td>TC-003</td>
+        <td>Test (T)</td>
+        <td>VAL-02 (Sıra hatası)</td>
+        <td>VAL-02 (Sıra hatası)</td>
+        <td><span class="badge pass">GEÇTİ</span></td>
+      </tr>
+      <tr>
+        <td><strong>REQ-VAL-003</strong></td>
+        <td>İletişim gecikmesi (&gt;500 ms) tespiti</td>
+        <td>ECSS-E-ST-40C / ISO 29148</td>
+        <td>TC-004</td>
+        <td>Test (T)</td>
+        <td>VAL-03 (Gecikme &gt;500 ms)</td>
+        <td>VAL-03 (Gecikme &gt;500 ms)</td>
+        <td><span class="badge pass">GEÇTİ</span></td>
+      </tr>
+      <tr>
+        <td><strong>REQ-VAL-004</strong></td>
+        <td>Bozuk / hatalı &#231;er&#231;eve tespiti</td>
+        <td>ECSS-Q-ST-80C / ISO 29119</td>
+        <td>TC-005</td>
+        <td>Test (T)</td>
+        <td>VAL-04 (Bozuk paket)</td>
+        <td>VAL-04 (Bozuk paket)</td>
+        <td><span class="badge pass">GEÇTİ</span></td>
+      </tr>
+      <tr>
+        <td><strong>REQ-VAL-005</strong></td>
+        <td>CRC-16/CCITT-FALSE veri b&#252;t&#252;nl&#252;ğ&#252; doğrulaması</td>
+        <td>ECSS-Q-ST-80C / ICD-TEL-01</td>
+        <td>TC-006</td>
+        <td>Test (T)</td>
+        <td>0x29B1 + VAL-05 (CRC hatası)</td>
+        <td>0x29B1 + VAL-05 (CRC hatası)</td>
+        <td><span class="badge pass">GEÇTİ</span></td>
+      </tr>
+      <tr>
+        <td><strong>REQ-VAL-006</strong></td>
+        <td>BMP280 sıcaklık sens&#246;r sınır kontrol&#252; (-40..+85 &#176;C)</td>
+        <td>ECSS-Q-ST-80C / ISO 29148</td>
+        <td>TC-007</td>
+        <td>Test (T)</td>
+        <td>VAL-06 (Sıcaklık sınır dışı)</td>
+        <td>VAL-06 (Sıcaklık sınır dışı)</td>
+        <td><span class="badge pass">GEÇTİ</span></td>
+      </tr>
+      <tr>
+        <td><strong>REQ-VAL-007</strong></td>
+        <td>BMP280 basın&#231; sınır kontrol&#252; (30-110 kPa)</td>
+        <td>ECSS-Q-ST-80C / ISO 29148</td>
+        <td>TC-008</td>
+        <td>Test (T)</td>
+        <td>VAL-07 (Basın&#231; sınır dışı)</td>
+        <td>VAL-07 (Basın&#231; sınır dışı)</td>
+        <td><span class="badge pass">GEÇTİ</span></td>
+      </tr>
+      <tr>
+        <td><strong>REQ-VAL-008</strong></td>
+        <td>Barometrik ve GPS irtifa &#231;apraz doğrulaması (&gt;35 m)</td>
+        <td>ECSS-E-ST-40C / Sensor Fusion</td>
+        <td>TC-009</td>
+        <td>Test (T)</td>
+        <td>VAL-08 (Baro-GPS sapması)</td>
+        <td>VAL-08 (Baro-GPS sapması)</td>
+        <td><span class="badge pass">GEÇTİ</span></td>
+      </tr>
+      <tr>
+        <td><strong>REQ-VAL-009</strong></td>
+        <td>Fiziksel dikey hız sı&#231;rama kontrol&#252; (&gt;120 m/s)</td>
+        <td>ECSS-Q-ST-80C / ISO 29119</td>
+        <td>TC-010</td>
+        <td>Test (T)</td>
+        <td>VAL-09 (Dikey hız sı&#231;raması)</td>
+        <td>VAL-09 (Dikey hız sı&#231;raması)</td>
+        <td><span class="badge pass">GEÇTİ</span></td>
+      </tr>
+      <tr>
+        <td><strong>REQ-VAL-010</strong></td>
+        <td>G&#252;&#231; alt sistemi kritik pil gerilimi uyarısı (&lt;6.0 V)</td>
+        <td>ECSS-Q-ST-80C / Safety</td>
+        <td>TC-011</td>
+        <td>Test (T)</td>
+        <td>VAL-10 (Kritik pil gerilimi)</td>
+        <td>VAL-10 (Kritik pil gerilimi)</td>
+        <td><span class="badge pass">GEÇTİ</span></td>
+      </tr>
+      <tr>
+        <td><strong>REQ-VAL-011</strong></td>
+        <td>STM32 g&#246;m&#252;l&#252; hata kodu bayrağı tespiti</td>
+        <td>ICD-TEL-01 / ECSS-E-ST-40C</td>
+        <td>TC-012</td>
+        <td>Test (T)</td>
+        <td>VAL-11 (STM32 hata bayrağı)</td>
+        <td>VAL-11 (STM32 hata bayrağı)</td>
+        <td><span class="badge pass">GEÇTİ</span></td>
+      </tr>
+      <tr>
+        <td><strong>REQ-SAF-001</strong></td>
+        <td>Eşzamanlı &#231;oklu arıza tespiti ve sınıflandırması</td>
+        <td>ECSS-Q-ST-80C / ISO 29119</td>
+        <td>TC-013</td>
+        <td>Test (T)</td>
+        <td>6 farklı kural (VAL-01/03/05/06/08/10)</td>
+        <td>6/6 kural tespit edildi</td>
+        <td><span class="badge pass">GEÇTİ</span></td>
+      </tr>
+      <tr>
+        <td><strong>REQ-ICD-001</strong></td>
+        <td>STM32 17-alan + CRC-16 protokol ve ACK uyumluluğu</td>
+        <td>ICD-TEL-01 / ECSS-E-ST-40C</td>
+        <td>TC-014</td>
+        <td>Test (T)</td>
+        <td>&#199;ift y&#246;nl&#252; ayrıştırma + CRC OK + ACK</td>
+        <td>&#199;ift y&#246;nl&#252; ayrıştırma + CRC OK + ACK</td>
+        <td><span class="badge pass">GEÇTİ</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <h2>5. Yazılım Risk ve Tehlike Analizi Matrisi (ECSS-Q-ST-80C FMECA)</h2>
+  <table>
+    <thead><tr><th>Risk ID</th><th>Alt Sistem</th><th>Tehlike Tanımı</th><th>Kritiklik</th><th>Skor</th><th>Azaltma Önlemi</th><th>Gereksinim</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>RSK-001</strong></td>
+        <td>LoRa Telemetri</td>
+        <td>U&#231;uş sırasında kablosuz paket kaybı nedeniyle kritik irtifa veya ayrılma bilgisinin ka&#231;ırılması</td>
+        <td>CategoryC</td>
+        <td><span class="badge fail">16 (Kritik)</span></td>
+        <td>Sıra numarası boşluk tespiti (VAL-01), paket kaybı sayacı ve g&#246;rev sonu yeniden oynatma kaydı</td>
+        <td>REQ-VAL-001</td>
+      </tr>
+      <tr>
+        <td><strong>RSK-002</strong></td>
+        <td>Seri / LoRa Bağlantı</td>
+        <td>RF g&#252;r&#252;lt&#252;s&#252; kaynaklı bit bozulmasının yanlış sens&#246;r verisi olarak işlenmesi</td>
+        <td>CategoryB</td>
+        <td><span class="badge fail">15 (Kritik)</span></td>
+        <td>STM32 ve yer istasyonunda ortak CRC-16/CCITT-FALSE (0x1021) doğrulaması (VAL-05)</td>
+        <td>REQ-VAL-005</td>
+      </tr>
+      <tr>
+        <td><strong>RSK-003</strong></td>
+        <td>BMP280 Barometre</td>
+        <td>Sıcaklık veya basın&#231; sens&#246;r&#252; arızası ile hatalı irtifa hesaplanması</td>
+        <td>CategoryB</td>
+        <td><span class="badge fail">12 (Y&#252;ksek)</span></td>
+        <td>Sens&#246;r &#231;alışma aralığı denetimi (VAL-06/07) ve GPS irtifası ile &#231;apraz doğrulama (VAL-08)</td>
+        <td>REQ-VAL-008</td>
+      </tr>
+      <tr>
+        <td><strong>RSK-004</strong></td>
+        <td>G&#252;&#231; Alt Sistemi</td>
+        <td>2S LiPo pil geriliminin kritik eşiğin (&lt;6.0 V) altına d&#252;şerek STM32 resetine yol a&#231;ması</td>
+        <td>CategoryB</td>
+        <td><span class="badge warn">10 (Y&#252;ksek)</span></td>
+        <td>İki kademeli gerilim uyarısı (6.6 V uyarı / 6.0 V kritik) ve anlık alarm (VAL-10)</td>
+        <td>REQ-VAL-010</td>
+      </tr>
+      <tr>
+        <td><strong>RSK-005</strong></td>
+        <td>İletişim Zamanlama</td>
+        <td>Y&#252;ksek telemetri gecikmesi (&gt;500 ms) nedeniyle dijital ikizin ger&#231;ek zamanlı takibi kaybetmesi</td>
+        <td>CategoryC</td>
+        <td><span class="badge warn">9 (Y&#252;ksek)</span></td>
+        <td>Paket varış gecikme eşiği denetimi (VAL-03) ve zaman damgalı yeniden oynatma tamponu</td>
+        <td>REQ-VAL-003</td>
+      </tr>
+      <tr>
+        <td><strong>RSK-006</strong></td>
+        <td>Ayrıştırıcı G&#252;venliği</td>
+        <td>Hatalı bi&#231;imlendirilmiş veya aşırı uzun seri satırların yer istasyonunu kilitlemesi</td>
+        <td>CategoryC</td>
+        <td><span class="badge fail">12 (Y&#252;ksek)</span></td>
+        <td>Maksimum satır sınırı (2048 bayt), NaN/Infinity filtresi ve g&#252;venli TryParse koruması (VAL-04)</td>
+        <td>REQ-VAL-004</td>
+      </tr>
+      <tr>
+        <td><strong>RSK-007</strong></td>
+        <td>U&#231;uş Yazılımı (STM32)</td>
+        <td>G&#246;m&#252;l&#252; sens&#246;r başlatma veya g&#246;rev y&#252;k&#252; ayrılma hatasının yer istasyonuna bildirilmemesi</td>
+        <td>CategoryB</td>
+        <td><span class="badge warn">8 (Orta)</span></td>
+        <td>STM32 HataKodu bayrağının her pakette izlenmesi ve otomatik SPR kaydı &#252;retimi (VAL-11)</td>
+        <td>REQ-VAL-011</td>
+      </tr>
+      <tr>
+        <td><strong>RSK-008</strong></td>
+        <td>Dijital İkiz (Unity)</td>
+        <td>Unity 3B oynatıcısının beklenmedik kapanması veya bozuk y&#246;nelim verisi alması</td>
+        <td>CategoryD</td>
+        <td><span class="badge pass">4 (D&#252;ş&#252;k)</span></td>
+        <td>Bağımsız alt s&#252;re&#231; izolasyonu, ge&#231;ersiz paketlerin 3B sahneye iletilmemesi ve 2B yedek profil</td>
+        <td>REQ-TWN-001</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="footer">İstanbul Kültür Üniversitesi · Software Development with Standards · Luna Takımı (Huriye Kayadelen, Tuba Nazlı İpekyüz, Kübra Öyküm Aydın, Batın Kazankaya)</div>
+</div>
+</body>
+</html>
