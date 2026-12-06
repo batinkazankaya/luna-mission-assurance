@@ -359,16 +359,30 @@ internal sealed class StandardsAuditView : Panel
 
     private static (int ExitCode, string Output) ExecuteDotnetTest(string root, string testProj)
     {
+        string? dotnetPath = ResolveDotnetExecutablePath();
+        if (dotnetPath == null)
+        {
+            return (-1, "dotnet.exe sabit kurulum yolunda bulunamadı (%ProgramFiles%\\dotnet\\dotnet.exe).");
+        }
+
         ProcessStartInfo psi = new()
         {
-            FileName = "dotnet",
-            Arguments = $"test \"{testProj}\" -c Release --collect:\"XPlat Code Coverage\" --results-directory \"{Path.Combine(root, "TestResults")}\" --verbosity minimal",
+            FileName = dotnetPath,
             WorkingDirectory = root,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
             UseShellExecute = false,
             CreateNoWindow = true
         };
+        psi.ArgumentList.Add("test");
+        psi.ArgumentList.Add(testProj);
+        psi.ArgumentList.Add("-c");
+        psi.ArgumentList.Add("Release");
+        psi.ArgumentList.Add("--collect:XPlat Code Coverage");
+        psi.ArgumentList.Add("--results-directory");
+        psi.ArgumentList.Add(Path.Combine(root, "TestResults"));
+        psi.ArgumentList.Add("--verbosity");
+        psi.ArgumentList.Add("minimal");
 
         using Process? proc = Process.Start(psi);
         if (proc == null)
@@ -380,6 +394,26 @@ internal sealed class StandardsAuditView : Panel
         string stdErr = proc.StandardError.ReadToEnd();
         proc.WaitForExit(60000);
         return (proc.ExitCode, stdOut + Environment.NewLine + stdErr);
+    }
+
+    private static string? ResolveDotnetExecutablePath()
+    {
+        string[] candidates =
+        [
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "dotnet", "dotnet.exe"),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "dotnet", "dotnet.exe"),
+            Path.Combine(Environment.GetEnvironmentVariable("DOTNET_ROOT") ?? string.Empty, "dotnet.exe")
+        ];
+
+        foreach (string candidate in candidates)
+        {
+            if (!string.IsNullOrWhiteSpace(candidate) && Path.IsPathRooted(candidate) && File.Exists(candidate))
+            {
+                return Path.GetFullPath(candidate);
+            }
+        }
+
+        return null;
     }
 
     private void ExportSbomFile()

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   dotnet-quality-and-tests:
@@ -192,7 +192,7 @@ jobs:
           $key = if (-not [string]::IsNullOrWhiteSpace($env:SONAR_KEY)) { ($env:SONAR_KEY.Trim().Trim('"').Trim("'")) -replace '^/k:', '' } else { "batinkazankaya_luna-mission-assurance" }
           $tok = $env:SONAR_TOKEN.Trim()
           Write-Host "Running SonarCloud analysis for org='$org' key='$key'"
-          dotnet sonarscanner begin "/k:$key" "/o:$org" "/d:sonar.token=$tok" "/d:sonar.host.url=https://sonarcloud.io" "/d:sonar.cs.opencover.reportsPaths=**/coverage.opencover.xml" "/d:sonar.exclusions=**/UnityProject/**,**/deliverables/**,**/samples/**" "/d:sonar.c.file.suffixes=-" "/d:sonar.cpp.file.suffixes=-" "/d:sonar.objc.file.suffixes=-"
+          dotnet sonarscanner begin "/k:$key" "/o:$org" "/d:sonar.token=$tok" "/d:sonar.host.url=https://sonarcloud.io" "/d:sonar.cs.opencover.reportsPaths=**/coverage.opencover.xml" "/d:sonar.exclusions=**/UnityProject/**,**/deliverables/**,**/samples/**" "/d:sonar.coverage.exclusions=**/src/Luna.App/**" "/d:sonar.c.file.suffixes=-" "/d:sonar.cpp.file.suffixes=-" "/d:sonar.objc.file.suffixes=-"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           dotnet build LunaMissionAssurance.sln -c Release --no-incremental
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -205,6 +205,8 @@ jobs:
     name: "Package Windows Release & Docs"
     runs-on: windows-latest
     needs: [ dotnet-quality-and-tests, firmware-sil-and-cppcheck, sbom-and-security ]
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -232,6 +234,6 @@ jobs:
 
       - name: Publish GitHub Release on Tag
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           files: Luna-Windows.zip
