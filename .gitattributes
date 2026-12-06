@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.cs text diff=csharp
+*.c text diff=cpp
+*.h text diff=cpp
+*.md text
+*.yml text
+*.json text
+*.fbx binary
+*.png binary
+*.ttf binary
+*.pdf binary
