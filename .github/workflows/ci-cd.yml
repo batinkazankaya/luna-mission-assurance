@@ -188,12 +188,18 @@ jobs:
         shell: pwsh
         run: |
           $env:PATH = "$env:USERPROFILE\.dotnet\tools;$env:PATH"
-          $org = if ($env:SONAR_ORG) { $env:SONAR_ORG } else { "luna-mission-assurance" }
-          $key = if ($env:SONAR_KEY) { $env:SONAR_KEY } else { "luna-mission-assurance" }
-          dotnet sonarscanner begin /o:$org /k:$key /d:sonar.token="$env:SONAR_TOKEN" /d:sonar.host.url="https://sonarcloud.io" /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml"
-          dotnet build LunaMissionAssurance.sln -c Release
+          $org = if (-not [string]::IsNullOrWhiteSpace($env:SONAR_ORG)) { ($env:SONAR_ORG.Trim().Trim('"').Trim("'")) -replace '^/o:', '' } else { "batinkazankaya" }
+          $key = if (-not [string]::IsNullOrWhiteSpace($env:SONAR_KEY)) { ($env:SONAR_KEY.Trim().Trim('"').Trim("'")) -replace '^/k:', '' } else { "batinkazankaya_luna-mission-assurance" }
+          $tok = $env:SONAR_TOKEN.Trim()
+          Write-Host "Running SonarCloud analysis for org='$org' key='$key'"
+          dotnet sonarscanner begin "/k:$key" "/o:$org" "/d:sonar.token=$tok" "/d:sonar.host.url=https://sonarcloud.io" "/d:sonar.cs.opencover.reportsPaths=**/coverage.opencover.xml" "/d:sonar.exclusions=**/UnityProject/**,**/deliverables/**,**/samples/**" "/d:sonar.c.file.suffixes=-" "/d:sonar.cpp.file.suffixes=-" "/d:sonar.objc.file.suffixes=-"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet build LunaMissionAssurance.sln -c Release --no-incremental
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           dotnet test tests/Luna.Tests/Luna.Tests.csproj -c Release --no-build --collect:"XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
-          dotnet sonarscanner end /d:sonar.token="$env:SONAR_TOKEN"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet sonarscanner end "/d:sonar.token=$tok"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
   package-release:
     name: "Package Windows Release & Docs"
