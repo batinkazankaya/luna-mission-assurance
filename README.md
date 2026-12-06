@@ -4,7 +4,7 @@
 
 > İstanbul Kültür Üniversitesi — *Software Development with Standards* Term Project  
 > Team: **Huriye Kayadelen** · **Tuba Nazlı İpekyüz** · **Kübra Öyküm Aydın** · **Batın Kazankaya**
-
+VİDEO LİNK: https://drive.google.com/drive/u/0/folders/1DvApTsf6a5vLwOKWImPMOgvoe6vSnBgX
 ---
 
 ## Standards Implemented
